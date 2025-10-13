@@ -17,7 +17,7 @@ interface DialogRepository : JpaRepository<ChatRoomEntity, UUID> {
             last_msg.sending_time as sending_time,
             last_msg.status as status,
             last_msg.draft as is_draft,
-            cs.participant_id as sender_id,
+            last_msg.sender_id as sender_id,
             last_msg.parent_message_id as reply_to_message_id
         FROM chat_room cr
         INNER JOIN chat_senders cs ON cs.chat_id = cr.id
@@ -29,7 +29,8 @@ interface DialogRepository : JpaRepository<ChatRoomEntity, UUID> {
                 m.sending_time,
                 m.status,
                 m.draft,
-                m.parent_message_id
+                m.parent_message_id,
+                m.sender_id
             FROM message m
             WHERE m.chat_id = cr.id
             ORDER BY m.sending_time DESC
