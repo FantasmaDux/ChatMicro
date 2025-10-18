@@ -34,7 +34,7 @@ spring:
       write-dates-as-timestamps: false
 
   kafka:
-    bootstrap-servers: localhost:9096
+    bootstrap-servers: kafka:9096
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -43,6 +43,23 @@ spring:
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       group-id: messenger-service
       auto-offset-reset: earliest
+
+app:
+  kafka:
+    topics:
+      message-send: "event.messenger.send_message.v1"
+      message-delete: "event.messenger.deleted_message.v1"
+      message-update: "event.messenger.updated_message.v1"
+      message-read: "event.messenger.read_message.v1"
+      user-status: "event.networking.user_status.v1"
+      user-auth: "event.auth.user_auth.v1"
+    partitions:
+      message-send: 10
+      message-delete: 10
+      message-update: 10
+      message-read: 10
+      user-status: 5
+      user-auth: 3
 
 management:
   endpoint:

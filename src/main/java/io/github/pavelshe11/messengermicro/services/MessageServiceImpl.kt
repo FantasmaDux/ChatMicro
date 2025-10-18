@@ -6,6 +6,7 @@ import io.github.pavelshe11.messengermicro.api.exceptions.MessageNotFoundExcepti
 import io.github.pavelshe11.messengermicro.api.exceptions.ServerAnswerException
 import io.github.pavelshe11.messengermicro.normalizers.DataNormalizer
 import io.github.pavelshe11.messengermicro.api.exceptions.ChatNotFoundException
+import io.github.pavelshe11.messengermicro.kafka.KafkaProducer
 import io.github.pavelshe11.messengermicro.store.entities.MessageEntity
 import io.github.pavelshe11.messengermicro.store.enums.MessageStatusType
 import io.github.pavelshe11.messengermicro.store.repositories.ChatRoomRepository
@@ -15,10 +16,10 @@ import io.github.pavelshe11.messengermicro.store.repositories.ParticipantReposit
 import io.github.pavelshe11.messengermicro.validators.MessageDataValidator
 import jakarta.transaction.Transactional
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import java.time.Instant
 import java.util.*
-import java.util.stream.Collectors
 
 @Service
 class MessageServiceImpl(
@@ -29,7 +30,12 @@ class MessageServiceImpl(
     private val messageRepository: MessageRepository,
     private val participantRepository: ParticipantRepository,
     private val messageStatusService: MessageStatusService,
+    private val kafkaProducer: KafkaProducer,
+    @Value("\${app.kafka.topics.message-send}")
+    private val messageSendTopic: String,
 
+    @Value("\${app.kafka.topics.message-delete}")
+    private val messageDeleteTopic: String,
 
     ) : MessageService {
     override fun sendMessage(request: MessageSendingRequestDto, accountId: UUID) {
@@ -72,7 +78,10 @@ class MessageServiceImpl(
 
         messageRepository.save(message)
 
-        // TODO: отправить в Kafka / WebSocket
+        val messageContent = "Message sent by user $accountId to chat ${chatRoom.id}:" +
+                " ${normalizedRequest.messageText}"
+        kafkaProducer.send(messageSendTopic, chatRoom.id.toString(), messageContent)
+        log.info("В топик event.messenger.send_message.v1 отправлено сообщение")
 
     }
 
@@ -107,7 +116,9 @@ class MessageServiceImpl(
             throw MessageNotFoundException(nonExistentMessages)
         }
 
-        // TODO: отправить в Kafka / WebSocket
+        val deletionMessage = "Messages with IDs: ${messagesIds.joinToString(", ")} were deleted."
+        kafkaProducer.send(messageDeleteTopic, deletionMessage)
+        log.info("В топик event.messenger.deleted_message.v1 отправлено сообщение")
     }
 
     companion object {
