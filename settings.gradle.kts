@@ -3,4 +3,4 @@ pluginManagement {
         kotlin("jvm") version "2.0.21"
     }
 }
-rootProject.name = "MessengerMicro"
+rootProject.name = "ChatMicro"

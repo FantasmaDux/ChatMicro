@@ -3,7 +3,7 @@
     {
       "name": [
         {
-          "service": "io.github.pavelshe11.messengermicro.grpc.ParticipantService",
+          "service": "io.github.fantasmadux.chatmicro.grpc.ParticipantService",
           "method": "existsByRefId"
         }
       ],

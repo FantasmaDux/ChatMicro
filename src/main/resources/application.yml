@@ -41,17 +41,17 @@ spring:
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      group-id: messenger-service
+      group-id: chat-service
       auto-offset-reset: earliest
 
 app:
   kafka:
     topics:
-      message-send: "event.messenger.send_message.v1"
-      message-delete: "event.messenger.deleted_message.v1"
-      message-update: "event.messenger.updated_message.v1"
-      message-read: "event.messenger.read_message.v1"
-      user-status: "event.networking.user_status.v1"
+      message-send: "event.chat.send_message.v1"
+      message-delete: "event.chat.deleted_message.v1"
+      message-update: "event.chat.updated_message.v1"
+      message-read: "event.chat.read_message.v1"
+      user-status: "event.user.user_status.v1"
       user-auth: "event.auth.user_auth.v1"
     partitions:
       message-send: 10
@@ -75,7 +75,7 @@ management:
           - env
 
 server:
-  port: ${MESSENGER_HTTP}
+  port: ${CHAT_HTTP}
 
 grpc:
   server:
@@ -95,9 +95,9 @@ logging:
 
 springdoc:
   swagger-ui:
-    path: /messenger/swagger-ui.html
+    path: /chat/swagger-ui.html
   api-docs:
-    path: /messenger/v3/api-docs
+    path: /chat/v3/api-docs
 
 SWAGGER_API_VERSION: ${ENV_SWAGGER_API_VERSION}
 SWAGGER_APP_DESCRIPTION: ${ENV_SWAGGER_APP_DESCRIPTION}

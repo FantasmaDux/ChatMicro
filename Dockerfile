@@ -22,10 +22,10 @@ FROM eclipse-temurin:21-jdk-alpine
 WORKDIR /app
 
 # Копируем собранный .jar из стадии build
-COPY --from=build /home/gradle/project/build/libs/*.jar messenger-micro.jar
+COPY --from=build /home/gradle/project/build/libs/*.jar chat-micro.jar
 
 # Запуск Spring Boot-приложения
-ENTRYPOINT ["java", "-jar", "messenger-micro.jar"]
+ENTRYPOINT ["java", "-jar", "chat-micro.jar"]
 
 EXPOSE 8080
 EXPOSE 9090

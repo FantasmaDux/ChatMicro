@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option java_package = "io.github.pavelshe11.messengermicro.grpc";
+option java_package = "io.github.fantasmadux.chatmicro.grpc";
 option java_outer_classname = "findByRefIdAndParticipantTypeProto";
 
 service ParticipantService {

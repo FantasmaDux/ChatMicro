@@ -10,9 +10,9 @@ plugins {
     kotlin("plugin.jpa") version "1.9.10"
 }
 
-group = "io.github.pavelshe11"
+group = "io.github.fantasmadux"
 version = "0.0.1-SNAPSHOT"
-description = "MessengerMicro"
+description = "ChatMicro"
 
 java {
     toolchain {
