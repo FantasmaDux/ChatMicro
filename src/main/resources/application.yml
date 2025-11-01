@@ -1,0 +1,106 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_DB_HOST}:${POSTGRES_DB_INTERNAL_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: always
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+    defer-datasource-initialization: true
+
+  messages:
+    basename: messages
+    fallback-to-system-locale: true
+
+  web:
+    resources:
+      add-mappings: false
+
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
+    serialization:
+      write-dates-as-timestamps: false
+
+  kafka:
+    bootstrap-servers: kafka:9096
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      group-id: chat-service
+      auto-offset-reset: earliest
+
+app:
+  kafka:
+    topics:
+      message-send: "event.chat.send_message.v1"
+      message-delete: "event.chat.deleted_message.v1"
+      message-update: "event.chat.updated_message.v1"
+      message-read: "event.chat.read_message.v1"
+      user-status: "event.user.user_status.v1"
+      user-auth: "event.auth.user_auth.v1"
+    partitions:
+      message-send: 10
+      message-delete: 10
+      message-update: 10
+      message-read: 10
+      user-status: 5
+      user-auth: 3
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - debug
+          - env
+
+server:
+  port: ${CHAT_HTTP}
+
+grpc:
+  server:
+    port: 9093
+
+jwt:
+  secret: ${JWT_SECRET}
+
+GRPC_SERVICE_ADDRESS: ${ENV_GRPC_SERVICE_ADDRESS}
+
+logging:
+  level:
+    org:
+      springframework:
+        security=DEBUG:
+        validation=DEBUG:
+
+springdoc:
+  swagger-ui:
+    path: /chat/swagger-ui.html
+  api-docs:
+    path: /chat/v3/api-docs
+
+SWAGGER_API_VERSION: ${ENV_SWAGGER_API_VERSION}
+SWAGGER_APP_DESCRIPTION: ${ENV_SWAGGER_APP_DESCRIPTION}
+SWAGGER_LICENSE: ${ENV_SWAGGER_LICENSE}
+SWAGGER_LICENSE_URL: ${ENV_SWAGGER_LICENSE_URL}
+SWAGGER_DEV_SERVER: ${ENV_SWAGGER_DEV_SERVER}
